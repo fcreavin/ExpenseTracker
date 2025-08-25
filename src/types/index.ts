@@ -30,3 +30,29 @@ export interface ExpenseFormData {
   category: ExpenseCategory;
   date: string;
 }
+
+export type ExportFormat = 'csv' | 'json' | 'pdf';
+
+export interface ExportFilters {
+  categories?: ExpenseCategory[];
+  dateFrom?: string;
+  dateTo?: string;
+}
+
+export interface ExportOptions {
+  format: ExportFormat;
+  filters: ExportFilters;
+  filename: string;
+  includeHeaders?: boolean;
+}
+
+export interface ExportPreview {
+  data: Expense[];
+  totalRecords: number;
+  filteredRecords: number;
+  dateRange: {
+    from?: string;
+    to?: string;
+  };
+  categories: ExpenseCategory[];
+}
