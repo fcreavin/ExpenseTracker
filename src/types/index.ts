@@ -30,3 +30,84 @@ export interface ExpenseFormData {
   category: ExpenseCategory;
   date: string;
 }
+
+// Cloud Export System Types
+export type CloudExportTemplate = 'tax-report' | 'monthly-summary' | 'category-analysis' | 'custom';
+export type CloudExportMethod = 'email' | 'google-sheets' | 'dropbox' | 'onedrive' | 'link' | 'scheduled';
+export type ExportStatus = 'pending' | 'processing' | 'completed' | 'failed' | 'scheduled';
+export type SyncStatus = 'synced' | 'syncing' | 'error' | 'disconnected';
+
+export interface ExportTemplate {
+  id: string;
+  name: string;
+  description: string;
+  type: CloudExportTemplate;
+  fields: string[];
+  filters?: {
+    dateRange?: boolean;
+    categories?: ExpenseCategory[];
+  };
+  format: 'csv' | 'json' | 'xlsx' | 'pdf';
+  customizable: boolean;
+}
+
+export interface CloudService {
+  id: string;
+  name: string;
+  icon: string;
+  connected: boolean;
+  syncStatus: SyncStatus;
+  lastSync?: string;
+  features: string[];
+}
+
+export interface ExportHistory {
+  id: string;
+  template: CloudExportTemplate;
+  method: CloudExportMethod;
+  status: ExportStatus;
+  createdAt: string;
+  completedAt?: string;
+  destination: string;
+  recordCount: number;
+  fileSize?: string;
+  shareLink?: string;
+  error?: string;
+}
+
+export interface ShareableLink {
+  id: string;
+  url: string;
+  qrCode: string;
+  expiresAt: string;
+  accessCount: number;
+  isPublic: boolean;
+  password?: string;
+}
+
+export interface ScheduledExport {
+  id: string;
+  template: CloudExportTemplate;
+  method: CloudExportMethod;
+  destination: string;
+  frequency: 'daily' | 'weekly' | 'monthly' | 'quarterly';
+  nextRun: string;
+  enabled: boolean;
+  lastRun?: string;
+}
+
+export interface CloudExportOptions {
+  template: CloudExportTemplate;
+  method: CloudExportMethod;
+  destination?: string;
+  emailRecipients?: string[];
+  shareSettings?: {
+    isPublic: boolean;
+    password?: string;
+    expiresIn: number; // hours
+  };
+  schedule?: {
+    frequency: 'daily' | 'weekly' | 'monthly' | 'quarterly';
+    startDate: string;
+  };
+}
