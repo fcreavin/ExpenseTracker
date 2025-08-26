@@ -40,6 +40,10 @@ export function ExpenseProvider({ children }: { children: ReactNode }) {
       return false;
     }
 
+    if (filters.subCategory && expense.subCategory !== filters.subCategory) {
+      return false;
+    }
+
     if (filters.dateFrom && expense.date < filters.dateFrom) {
       return false;
     }
@@ -52,7 +56,8 @@ export function ExpenseProvider({ children }: { children: ReactNode }) {
       const searchLower = filters.searchTerm.toLowerCase();
       return (
         expense.description.toLowerCase().includes(searchLower) ||
-        expense.category.toLowerCase().includes(searchLower)
+        expense.category.toLowerCase().includes(searchLower) ||
+        (expense.subCategory && expense.subCategory.toLowerCase().includes(searchLower))
       );
     }
 
@@ -102,6 +107,7 @@ export function ExpenseProvider({ children }: { children: ReactNode }) {
       amount: parseFloat(expenseData.amount),
       description: expenseData.description,
       category: expenseData.category,
+      subCategory: expenseData.subCategory,
       date: expenseData.date,
       createdAt: new Date().toISOString()
     };
@@ -115,6 +121,7 @@ export function ExpenseProvider({ children }: { children: ReactNode }) {
       amount: parseFloat(expenseData.amount),
       description: expenseData.description,
       category: expenseData.category,
+      subCategory: expenseData.subCategory,
       date: expenseData.date
     };
 

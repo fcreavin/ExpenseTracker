@@ -1,22 +1,32 @@
 'use client';
 
 import { useState } from 'react';
-import { ExpenseFilters as IExpenseFilters, ExpenseCategory } from '@/types';
+import { ExpenseFilters as IExpenseFilters, ExpenseCategory, CATEGORY_HIERARCHY } from '@/types';
 import { useExpenses } from '@/contexts/ExpenseContext';
 import { Search, Filter, X } from 'lucide-react';
 
-const categories: ExpenseCategory[] = ['Food', 'Transportation', 'Entertainment', 'Shopping', 'Bills', 'Other'];
+const categories: ExpenseCategory[] = [
+  'Auto', 'Career', 'Food', 'Entertainment', 'Fuel/Transport', 'Giving/Taxes',
+  'Health', 'Home', 'Other', 'Personal', 'Shopping', 'Subscriptions', 'Travel'
+];
 
 export function ExpenseFilters() {
   const { filters, setFilters } = useExpenses();
   const [showFilters, setShowFilters] = useState(false);
 
   const updateFilter = (key: keyof IExpenseFilters, value: string) => {
-    setFilters({
+    const newFilters = {
       ...filters,
       [key]: value || undefined
-    });
+    };
+    // Clear sub-category when category changes or is cleared
+    if (key === 'category') {
+      newFilters.subCategory = undefined;
+    }
+    setFilters(newFilters);
   };
+
+  const availableSubCategories = filters.category ? CATEGORY_HIERARCHY[filters.category as ExpenseCategory] : [];
 
   const clearFilters = () => {
     setFilters({});
@@ -48,7 +58,7 @@ export function ExpenseFilters() {
         </div>
       </div>
 
-      <div className={`space-y-4 md:space-y-0 md:grid md:grid-cols-1 lg:grid-cols-4 md:gap-4 ${showFilters ? 'block' : 'hidden md:block'}`}>
+      <div className={`space-y-4 md:space-y-0 md:grid md:grid-cols-1 lg:grid-cols-5 md:gap-4 ${showFilters ? 'block' : 'hidden md:block'}`}>
         {/* Search */}
         <div>
           <label htmlFor="search" className="block text-sm font-medium text-gray-700 mb-1">
@@ -86,6 +96,28 @@ export function ExpenseFilters() {
             ))}
           </select>
         </div>
+
+        {/* Sub Category */}
+        {availableSubCategories.length > 0 && (
+          <div>
+            <label htmlFor="subcategory-filter" className="block text-sm font-medium text-gray-700 mb-1">
+              Sub Category
+            </label>
+            <select
+              id="subcategory-filter"
+              value={filters.subCategory || ''}
+              onChange={(e) => updateFilter('subCategory', e.target.value)}
+              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            >
+              <option value="">All Sub Categories</option>
+              {availableSubCategories.map(subCategory => (
+                <option key={subCategory} value={subCategory}>
+                  {subCategory}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
         {/* Date From */}
         <div>

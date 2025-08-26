@@ -3,15 +3,70 @@ export interface Expense {
   amount: number;
   description: string;
   category: ExpenseCategory;
+  subCategory?: ExpenseSubCategory;
   date: string;
   createdAt: string;
   updatedAt?: string;
 }
 
-export type ExpenseCategory = 'Food' | 'Transportation' | 'Entertainment' | 'Shopping' | 'Bills' | 'Other';
+export type ExpenseCategory = 
+  | 'Auto'
+  | 'Career'
+  | 'Food'
+  | 'Entertainment'
+  | 'Fuel/Transport'
+  | 'Giving/Taxes'
+  | 'Health'
+  | 'Home'
+  | 'Other'
+  | 'Personal'
+  | 'Shopping'
+  | 'Subscriptions'
+  | 'Travel';
+
+export type ExpenseSubCategory = 
+  // Auto
+  | 'Ezpass' | 'Insurance' | 'Maintenance' | 'Violations'
+  // Career
+  | 'AI' | 'Linkedin' | 'Membership' | 'Web Services'
+  // Food
+  | 'Coffee/Tea' | 'Fast Food' | 'Restaurants'
+  // Entertainment
+  | 'Alcohol' | 'Broadway' | 'Golf' | 'Movies' | 'Wedding'
+  // Fuel/Transport
+  | 'Gas/Fuel' | 'Rideshare/Taxi' | 'Tolls/Parking'
+  // Giving/Taxes
+  | 'Taxes/Govt'
+  // Health
+  | 'Dental' | 'Medical' | 'Sports/Fitness' | 'Pharmacy'
+  // Home
+  | 'Appliances' | 'Furniture' | 'Garden' | 'Hardware/DIY' | 'Pest Control'
+  // Shopping
+  | 'Amazon/Online' | 'Clothing/Apparel' | 'Electronics' | 'Food' | 'General Merchandise' | 'Home Goods' | 'Jewelry'
+  // Subscriptions
+  | 'Charity' | 'Computer' | 'Mobile Phone' | 'Music/Audio' | 'Software/Cloud' | 'Streaming'
+  // Travel
+  | 'Airlines' | 'Car Rental' | 'Car Service' | 'Fees' | 'Travel Insurance' | 'Lodging' | 'MTA' | 'Parking';
+
+export const CATEGORY_HIERARCHY: Record<ExpenseCategory, ExpenseSubCategory[]> = {
+  'Auto': ['Ezpass', 'Insurance', 'Maintenance', 'Violations'],
+  'Career': ['AI', 'Linkedin', 'Membership', 'Web Services'],
+  'Food': ['Coffee/Tea', 'Fast Food', 'Restaurants'],
+  'Entertainment': ['Alcohol', 'Broadway', 'Golf', 'Movies', 'Wedding'],
+  'Fuel/Transport': ['Gas/Fuel', 'Rideshare/Taxi', 'Tolls/Parking'],
+  'Giving/Taxes': ['Taxes/Govt'],
+  'Health': ['Dental', 'Medical', 'Sports/Fitness', 'Pharmacy'],
+  'Home': ['Appliances', 'Furniture', 'Garden', 'Hardware/DIY', 'Pest Control'],
+  'Other': [],
+  'Personal': [],
+  'Shopping': ['Amazon/Online', 'Clothing/Apparel', 'Electronics', 'Food', 'General Merchandise', 'Home Goods', 'Jewelry'],
+  'Subscriptions': ['Charity', 'Computer', 'Mobile Phone', 'Music/Audio', 'Software/Cloud', 'Streaming'],
+  'Travel': ['Airlines', 'Car Rental', 'Car Service', 'Fees', 'Travel Insurance', 'Lodging', 'MTA', 'Parking']
+};
 
 export interface ExpenseFilters {
   category?: ExpenseCategory;
+  subCategory?: ExpenseSubCategory;
   dateFrom?: string;
   dateTo?: string;
   searchTerm?: string;
@@ -28,6 +83,7 @@ export interface ExpenseFormData {
   amount: string;
   description: string;
   category: ExpenseCategory;
+  subCategory?: ExpenseSubCategory;
   date: string;
 }
 

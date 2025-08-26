@@ -27,7 +27,7 @@ class CloudExportService {
         description: 'Formatted report for tax filing with expense categorization',
         type: 'tax-report',
         fields: ['date', 'category', 'amount', 'description', 'taxDeductible'],
-        filters: { dateRange: true, categories: ['Transportation', 'Bills', 'Other'] },
+        filters: { dateRange: true, categories: ['Fuel/Transport', 'Giving/Taxes', 'Other'] },
         format: 'pdf',
         customizable: false
       },

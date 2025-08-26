@@ -55,6 +55,7 @@ export function ExpenseList({ expenses }: ExpenseListProps) {
                 amount: expense.amount.toString(),
                 description: expense.description,
                 category: expense.category,
+                subCategory: expense.subCategory,
                 date: expense.date
               }}
               isEditing={true}
@@ -82,7 +83,7 @@ export function ExpenseList({ expenses }: ExpenseListProps) {
                     </div>
                     <div className="flex items-center gap-1">
                       <Tag className="h-4 w-4" />
-                      {expense.category}
+                      {expense.category}{expense.subCategory ? ` → ${expense.subCategory}` : ''}
                     </div>
                   </div>
                 </div>

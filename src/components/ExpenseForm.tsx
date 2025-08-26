@@ -1,11 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { ExpenseFormData, ExpenseCategory } from '@/types';
+import { ExpenseFormData, ExpenseCategory, ExpenseSubCategory, CATEGORY_HIERARCHY } from '@/types';
 import { useExpenses } from '@/contexts/ExpenseContext';
 import { Calendar, DollarSign, Tag, FileText, Save, X } from 'lucide-react';
 
-const categories: ExpenseCategory[] = ['Food', 'Transportation', 'Entertainment', 'Shopping', 'Bills', 'Other'];
+const categories: ExpenseCategory[] = [
+  'Auto', 'Career', 'Food', 'Entertainment', 'Fuel/Transport', 'Giving/Taxes',
+  'Health', 'Home', 'Other', 'Personal', 'Shopping', 'Subscriptions', 'Travel'
+];
 
 interface ExpenseFormProps {
   initialData?: ExpenseFormData;
@@ -23,6 +26,7 @@ export function ExpenseForm({ initialData, isEditing = false, expenseId, onCance
     amount: initialData?.amount || '',
     description: initialData?.description || '',
     category: initialData?.category || 'Other',
+    subCategory: initialData?.subCategory,
     date: initialData?.date || new Date().toISOString().split('T')[0],
   });
 
@@ -69,6 +73,7 @@ export function ExpenseForm({ initialData, isEditing = false, expenseId, onCance
           amount: '',
           description: '',
           category: 'Other',
+          subCategory: undefined,
           date: new Date().toISOString().split('T')[0],
         });
       }
@@ -80,12 +85,25 @@ export function ExpenseForm({ initialData, isEditing = false, expenseId, onCance
   };
 
   const handleInputChange = (field: keyof ExpenseFormData, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData(prev => {
+      const newData = { ...prev };
+      if (field === 'subCategory') {
+        newData.subCategory = value ? (value as ExpenseSubCategory) : undefined;
+      } else if (field === 'category') {
+        newData.category = value as ExpenseCategory;
+        newData.subCategory = undefined; // Clear sub-category when category changes
+      } else {
+        newData[field] = value;
+      }
+      return newData;
+    });
     // Clear error when user starts typing
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: undefined }));
     }
   };
+
+  const availableSubCategories = formData.category ? CATEGORY_HIERARCHY[formData.category] : [];
 
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
@@ -147,6 +165,29 @@ export function ExpenseForm({ initialData, isEditing = false, expenseId, onCance
               ))}
             </select>
           </div>
+
+          {/* Sub Category */}
+          {availableSubCategories.length > 0 && (
+            <div className="md:col-span-2">
+              <label htmlFor="subCategory" className="block text-sm font-medium text-gray-700 mb-2">
+                <Tag className="inline h-4 w-4 mr-1" />
+                Sub Category
+              </label>
+              <select
+                id="subCategory"
+                value={formData.subCategory || ''}
+                onChange={(e) => handleInputChange('subCategory', e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              >
+                <option value="">Select sub-category (optional)</option>
+                {availableSubCategories.map(subCategory => (
+                  <option key={subCategory} value={subCategory}>
+                    {subCategory}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
         </div>
 
         {/* Date */}

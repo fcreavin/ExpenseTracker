@@ -49,11 +49,12 @@ export const storageService = {
 
   exportToCSV(): string {
     const expenses = this.getExpenses();
-    const headers = ['Date', 'Amount', 'Category', 'Description'];
+    const headers = ['Date', 'Amount', 'Category', 'Sub Category', 'Description'];
     const rows = expenses.map(expense => [
       expense.date,
       expense.amount.toString(),
       expense.category,
+      expense.subCategory || '',
       expense.description
     ]);
     
