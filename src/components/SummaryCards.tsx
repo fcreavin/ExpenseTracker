@@ -48,7 +48,7 @@ export function SummaryCards() {
               <div className="flex-1">
                 <p className="text-sm font-medium text-gray-600 mb-1">{card.title}</p>
                 <p className="text-2xl font-semibold text-gray-900 mb-1">{card.value}</p>
-                <p className="text-xs text-gray-500">{card.description}</p>
+                <p className="text-xs text-gray-700">{card.description}</p>
               </div>
               <div className={`p-3 rounded-lg ${card.color}`}>
                 <Icon className="h-6 w-6" />

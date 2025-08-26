@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Plus, List, Download } from 'lucide-react';
+import { Home, Plus, List, Download, Upload } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useExpenses } from '@/contexts/ExpenseContext';
 
@@ -10,6 +10,7 @@ const navItems = [
   { href: '/', label: 'Dashboard', icon: Home },
   { href: '/add', label: 'Add Expense', icon: Plus },
   { href: '/expenses', label: 'All Expenses', icon: List },
+  { href: '/import', label: 'Import CSV', icon: Upload },
 ];
 
 export function Navigation() {
@@ -37,7 +38,7 @@ export function Navigation() {
                         'px-3 py-2 rounded-md text-sm font-medium flex items-center gap-2 transition-colors',
                         isActive
                           ? 'bg-blue-100 text-blue-700'
-                          : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+                          : 'text-gray-700 hover:text-gray-900 hover:bg-gray-50'
                       )}
                     >
                       <Icon className="h-4 w-4" />
@@ -75,7 +76,7 @@ export function Navigation() {
                   'flex items-center gap-3 px-3 py-2 rounded-md text-base font-medium transition-colors',
                   isActive
                     ? 'bg-blue-100 text-blue-700'
-                    : 'text-gray-500 hover:text-gray-700 hover:bg-gray-100'
+                    : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
                 )}
               >
                 <Icon className="h-5 w-5" />

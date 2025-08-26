@@ -14,7 +14,7 @@ export default function ExpensesPage() {
         <div className="flex items-center justify-center h-64">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading expenses...</p>
+            <p className="text-gray-800">Loading expenses...</p>
           </div>
         </div>
       </Layout>
@@ -26,13 +26,13 @@ export default function ExpensesPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 mb-2">All Expenses</h1>
-          <p className="text-gray-600">View, search, and manage your expenses</p>
+          <p className="text-gray-800">View, search, and manage your expenses</p>
         </div>
 
         <ExpenseFilters />
         
         <div className="flex items-center justify-between">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-800">
             Showing {filteredExpenses.length} expense{filteredExpenses.length !== 1 ? 's' : ''}
           </p>
         </div>

@@ -17,6 +17,7 @@ interface ExpenseContextType {
   deleteExpense: (id: string) => void;
   setFilters: (filters: ExpenseFilters) => void;
   exportToCSV: () => void;
+  importExpenses: (expenses: Expense[]) => void;
   refreshData: () => void;
 }
 
@@ -147,6 +148,13 @@ export function ExpenseProvider({ children }: { children: ReactNode }) {
     window.URL.revokeObjectURL(url);
   };
 
+  const importExpenses = (newExpenses: Expense[]) => {
+    const existingExpenses = storageService.getExpenses();
+    const updatedExpenses = [...newExpenses, ...existingExpenses];
+    storageService.saveExpenses(updatedExpenses);
+    setExpenses(updatedExpenses);
+  };
+
   const refreshData = () => {
     const loadedExpenses = storageService.getExpenses();
     setExpenses(loadedExpenses);
@@ -163,6 +171,7 @@ export function ExpenseProvider({ children }: { children: ReactNode }) {
     deleteExpense,
     setFilters,
     exportToCSV,
+    importExpenses,
     refreshData
   };
 

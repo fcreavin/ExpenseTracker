@@ -156,10 +156,10 @@ export function ExpenseForm({ initialData, isEditing = false, expenseId, onCance
               id="category"
               value={formData.category}
               onChange={(e) => handleInputChange('category', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
             >
               {categories.map(category => (
-                <option key={category} value={category}>
+                <option key={category} value={category} className="text-gray-900">
                   {category}
                 </option>
               ))}
@@ -177,11 +177,11 @@ export function ExpenseForm({ initialData, isEditing = false, expenseId, onCance
                 id="subCategory"
                 value={formData.subCategory || ''}
                 onChange={(e) => handleInputChange('subCategory', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
               >
-                <option value="">Select sub-category (optional)</option>
+                <option value="" className="text-gray-700">Select sub-category (optional)</option>
                 {availableSubCategories.map(subCategory => (
-                  <option key={subCategory} value={subCategory}>
+                  <option key={subCategory} value={subCategory} className="text-gray-900">
                     {subCategory}
                   </option>
                 ))}

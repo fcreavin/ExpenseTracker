@@ -42,7 +42,7 @@ export function ExpenseFilters() {
           {hasActiveFilters && (
             <button
               onClick={clearFilters}
-              className="text-sm text-gray-500 hover:text-gray-700 flex items-center gap-1"
+              className="text-sm text-gray-700 hover:text-gray-900 flex items-center gap-1"
             >
               <X className="h-4 w-4" />
               Clear all
@@ -86,11 +86,11 @@ export function ExpenseFilters() {
             id="category-filter"
             value={filters.category || ''}
             onChange={(e) => updateFilter('category', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
           >
-            <option value="">All Categories</option>
+            <option value="" className="text-gray-700">All Categories</option>
             {categories.map(category => (
-              <option key={category} value={category}>
+              <option key={category} value={category} className="text-gray-900">
                 {category}
               </option>
             ))}
@@ -107,11 +107,11 @@ export function ExpenseFilters() {
               id="subcategory-filter"
               value={filters.subCategory || ''}
               onChange={(e) => updateFilter('subCategory', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
             >
-              <option value="">All Sub Categories</option>
+              <option value="" className="text-gray-700">All Sub Categories</option>
               {availableSubCategories.map(subCategory => (
-                <option key={subCategory} value={subCategory}>
+                <option key={subCategory} value={subCategory} className="text-gray-900">
                   {subCategory}
                 </option>
               ))}

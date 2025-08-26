@@ -19,13 +19,13 @@ export default function Home() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-gray-900 mb-2">Dashboard</h1>
-            <p className="text-gray-600">Welcome to your expense tracker</p>
+            <p className="text-gray-800">Welcome to your expense tracker</p>
           </div>
           
           {/* Cloud Export Button with Status Indicators */}
           <div className="flex items-center gap-4">
             {/* Sync Status Indicator */}
-            <div className="flex items-center gap-2 text-sm text-gray-600 bg-green-50 px-3 py-2 rounded-lg border border-green-200">
+            <div className="flex items-center gap-2 text-sm text-gray-800 bg-green-50 px-3 py-2 rounded-lg border border-green-200">
               <div className="flex items-center gap-1">
                 <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
                 <Wifi className="h-3 w-3 text-green-600" />
@@ -64,7 +64,7 @@ export default function Home() {
                 <CheckCircle className="h-5 w-5 text-blue-600" />
               </div>
               <div>
-                <div className="text-sm text-gray-600">Ready to Export</div>
+                <div className="text-sm text-gray-800">Ready to Export</div>
                 <div className="font-semibold text-gray-900">{expenses.length} Records</div>
               </div>
             </div>
@@ -74,7 +74,7 @@ export default function Home() {
                 <Cloud className="h-5 w-5 text-green-600" />
               </div>
               <div>
-                <div className="text-sm text-gray-600">Connected Services</div>
+                <div className="text-sm text-gray-800">Connected Services</div>
                 <div className="font-semibold text-gray-900">3 Active</div>
               </div>
             </div>
@@ -84,7 +84,7 @@ export default function Home() {
                 <Zap className="h-5 w-5 text-purple-600" />
               </div>
               <div>
-                <div className="text-sm text-gray-600">Auto Exports</div>
+                <div className="text-sm text-gray-800">Auto Exports</div>
                 <div className="font-semibold text-gray-900">2 Scheduled</div>
               </div>
             </div>
@@ -94,7 +94,7 @@ export default function Home() {
                 <div className="w-5 h-5 text-orange-600 font-bold text-lg">📊</div>
               </div>
               <div>
-                <div className="text-sm text-gray-600">Last Export</div>
+                <div className="text-sm text-gray-800">Last Export</div>
                 <div className="font-semibold text-gray-900">2 hours ago</div>
               </div>
             </div>

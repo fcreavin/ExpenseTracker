@@ -3,6 +3,8 @@
 import { useExpenses } from '@/contexts/ExpenseContext';
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
 import { formatCurrency } from '@/lib/utils';
+import { useRouter } from 'next/navigation';
+import { ExpenseCategory } from '@/types';
 
 const COLORS = {
   Food: '#8884d8',
@@ -14,7 +16,8 @@ const COLORS = {
 };
 
 export function CategoryChart() {
-  const { summary } = useExpenses();
+  const { summary, setFilters } = useExpenses();
+  const router = useRouter();
 
   const chartData = Object.entries(summary.categoryBreakdown)
     .filter(([, amount]) => amount > 0)
@@ -28,7 +31,7 @@ export function CategoryChart() {
     return (
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
         <h3 className="text-lg font-medium text-gray-900 mb-4">Expenses by Category</h3>
-        <div className="flex items-center justify-center h-64 text-gray-500">
+        <div className="flex items-center justify-center h-64 text-gray-700">
           <div className="text-center">
             <p className="text-lg">No expenses to display</p>
             <p className="text-sm">Add some expenses to see the breakdown</p>
@@ -37,6 +40,11 @@ export function CategoryChart() {
       </div>
     );
   }
+
+  const handleCategoryClick = (category: string) => {
+    setFilters({ category: category as ExpenseCategory });
+    router.push('/expenses');
+  };
 
   const CustomTooltip = ({ active, payload }: { active?: boolean; payload?: Array<{ name: string; value: number }> }) => {
     if (active && payload && payload.length) {
@@ -47,6 +55,7 @@ export function CategoryChart() {
           <p className="text-sm text-gray-600">
             {formatCurrency(data.value)} ({((data.value / summary.totalExpenses) * 100).toFixed(1)}%)
           </p>
+          <p className="text-xs text-blue-600 mt-1">Click to filter expenses</p>
         </div>
       );
     }
@@ -66,9 +75,11 @@ export function CategoryChart() {
               outerRadius={80}
               dataKey="value"
               label={false}
+              onClick={(data) => handleCategoryClick(data.name)}
+              style={{ cursor: 'pointer' }}
             >
               {chartData.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={entry.color} />
+                <Cell key={`cell-${index}`} fill={entry.color} style={{ cursor: 'pointer' }} />
               ))}
             </Pie>
             <Tooltip content={<CustomTooltip />} />
@@ -76,7 +87,11 @@ export function CategoryChart() {
               verticalAlign="bottom" 
               height={36}
               formatter={(value, entry) => (
-                <span style={{ color: entry.color }}>
+                <span 
+                  style={{ color: entry.color, cursor: 'pointer' }}
+                  onClick={() => handleCategoryClick(value)}
+                  className="hover:underline"
+                >
                   {value} ({formatCurrency(entry.payload?.value || 0)})
                 </span>
               )}
